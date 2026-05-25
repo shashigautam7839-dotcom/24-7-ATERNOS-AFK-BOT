@@ -1,0 +1,37 @@
+const mineflayer = require('mineflayer')
+
+function createBot() {
+    const bot = mineflayer.createBot({
+        host: 'YOUR_SERVER_IP.aternos.me', // replace with your server IP
+        port: 25565, // replace if different
+        username: 'AFK_Bot' // bot name
+    })
+
+    bot.on('login', () => {
+        console.log('Bot joined the server!')
+    })
+
+    bot.on('spawn', () => {
+        console.log('Bot spawned!')
+
+        // Simple anti-AFK movement
+        setInterval(() => {
+            bot.setControlState('jump', true)
+
+            setTimeout(() => {
+                bot.setControlState('jump', false)
+            }, 1000)
+        }, 30000)
+    })
+
+    bot.on('end', () => {
+        console.log('Disconnected! Reconnecting in 10 seconds...')
+        setTimeout(createBot, 10000)
+    })
+
+    bot.on('error', err => {
+        console.log('Error:', err)
+    })
+}
+
+createBot()
