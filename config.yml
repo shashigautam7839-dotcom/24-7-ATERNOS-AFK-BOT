@@ -2,8 +2,8 @@ const mineflayer = require('mineflayer')
 
 function createBot() {
     const bot = mineflayer.createBot({
-        host: 'YOUR_SERVER_IP.aternos.me', // replace with your server IP
-        port: 25565, // replace if different
+        host: spiderman6969.aternos.me', // replace with your server IP
+        port: 45381, // replace if different
         username: 'AFK_Bot' // bot name
     })
 
